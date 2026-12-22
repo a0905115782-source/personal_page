@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#171a1c">
+  <meta name="description" content="許翊展的個人介紹頁｜棒球、戶外、釣魚與軍事文化。">
+  <title>許翊展 — 個人檔案</title>
+  <style>
+    :root {
+      --bg: #171a1c;
+      --panel: #202528;
+      --panel-soft: #252b2e;
+      --line: #3a4244;
+      --text: #e7e8e4;
+      --muted: #9aa3a2;
+      --accent: #b2a078;
+      --accent-bright: #d0bd91;
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(255,255,255,.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.018) 1px, transparent 1px),
+        var(--bg);
+      background-size: 42px 42px;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.7;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin: auto; }
+    .topbar {
+      height: 76px; display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-size: 13px; letter-spacing: .2em; color: var(--accent-bright); font-weight: 700; }
+    .nav { display: flex; gap: 28px; color: var(--muted); font-size: 13px; }
+    .nav a:hover { color: var(--accent-bright); }
+    .hero {
+      min-height: 590px; display: grid; grid-template-columns: 1.1fr .9fr;
+      align-items: center; gap: 56px; padding: 76px 0 90px;
+    }
+    .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .28em; font-weight: 700; }
+    h1 { font-size: clamp(48px, 7vw, 82px); letter-spacing: .08em; line-height: 1.12; margin: 20px 0 18px; }
+    .hero-sub { color: var(--muted); max-width: 520px; font-size: 16px; }
+    .hero-line { width: 66px; height: 3px; background: var(--accent); margin: 30px 0; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .tag { border: 1px solid var(--line); color: #c4cbc7; padding: 7px 12px; font-size: 11px; letter-spacing: .08em; }
+    .visual {
+      min-height: 390px; position: relative; overflow: hidden; border: 1px solid #465052;
+      background: linear-gradient(145deg, #30383a, #1d2325 62%, #171a1c);
+      display: grid; place-items: center;
+    }
+    .visual:before, .visual:after { content: ""; position: absolute; background: var(--accent); opacity: .55; }
+    .visual:before { width: 1px; height: 78%; left: 13%; top: 11%; }
+    .visual:after { height: 1px; width: 78%; left: 11%; top: 84%; }
+    .monogram { font-size: clamp(100px, 18vw, 190px); font-weight: 800; letter-spacing: -.1em; color: rgba(220,222,214,.08); }
+    .visual-label { position: absolute; right: 22px; bottom: 18px; color: var(--accent-bright); font-size: 10px; letter-spacing: .2em; }
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 32px; }
+    h2 { margin: 8px 0 0; font-size: 30px; letter-spacing: .08em; }
+    .section-note { color: var(--muted); font-size: 12px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .panel { background: rgba(32,37,40,.88); border: 1px solid var(--line); padding: 28px; }
+    .panel p { color: #b6bfbc; margin: 12px 0 0; }
+    .panel-kicker { color: var(--accent); font-size: 11px; letter-spacing: .2em; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { min-height: 210px; padding: 25px; background: var(--panel); border: 1px solid var(--line); position: relative; }
+    .card-number { color: var(--accent); font-size: 11px; letter-spacing: .18em; }
+    .card h3 { margin: 28px 0 8px; font-size: 21px; letter-spacing: .08em; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; }
+    .skill-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .skill { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px; border: 1px solid var(--line); background: var(--panel); }
+    .skill span:last-child { color: var(--accent); font-size: 11px; letter-spacing: .12em; }
+    .quote { border-left: 2px solid var(--accent); padding: 8px 0 8px 22px; color: #c1c8c3; font-size: 18px; max-width: 680px; }
+    footer { border-top: 1px solid var(--line); padding: 28px 0 38px; color: #78817f; font-size: 11px; letter-spacing: .12em; }
+    .footer-row { display: flex; justify-content: space-between; gap: 16px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, var(--max)); }
+      .nav { gap: 14px; font-size: 11px; }
+      .hero { grid-template-columns: 1fr; padding: 64px 0; gap: 34px; }
+      .visual { min-height: 260px; }
+      .about-grid, .cards, .skill-list { grid-template-columns: 1fr; }
+      section { padding: 58px 0; }
+      .section-head { align-items: start; flex-direction: column; }
+      .footer-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <a class="brand" href="#home">PROFILE / XYZ</a>
+    <nav class="nav" aria-label="主要導覽">
+      <a href="#about">關於</a>
+      <a href="#interests">興趣</a>
+      <a href="#skills">專長</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap hero" id="home">
+      <div>
+        <div class="eyebrow">PERSONAL PROFILE　/　01</div>
+        <h1>許翊展</h1>
+        <p class="hero-sub">保持好奇，持續磨練。喜歡球場上的節奏，也享受戶外探索與動手解決問題的過程。</p>
+        <div class="hero-line"></div>
+        <div class="hero-meta">
+          <span class="tag">BASEBALL</span>
+          <span class="tag">OUTDOOR</span>
+          <span class="tag">MILITARY CULTURE</span>
+        </div>
+      </div>
+      <div class="visual" aria-label="個人識別視覺">
+        <div class="monogram">XY</div>
+        <div class="visual-label">DISCIPLINE · CURIOSITY · ACTION</div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">INTRODUCTION　/　02</div><h2>關於我</h2></div>
+          <div class="section-note">A LITTLE ABOUT MYSELF</div>
+        </div>
+        <div class="about-grid">
+          <article class="panel">
+            <div class="panel-kicker">01 / PERSONALITY</div>
+            <p>我是許翊展，喜歡透過不同活動累積經驗。對我來說，專注、團隊合作，以及遇到問題時保持冷靜，都是很重要的能力。</p>
+          </article>
+          <article class="panel">
+            <div class="panel-kicker">02 / APPROACH</div>
+            <p>從球場到戶外，重視實際練習與觀察。喜歡接觸新事物，也樂於學習能應用在日常生活中的技能。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="interests">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">INTERESTS　/　03</div><h2>興趣領域</h2></div>
+          <div class="section-note">THINGS I ENJOY</div>
+        </div>
+        <div class="cards">
+          <article class="card"><div class="card-number">01 — SPORT</div><h3>打球</h3><p>享受運動的節奏、團隊默契與持續突破的過程。</p></article>
+          <article class="card"><div class="card-number">02 — OUTDOOR</div><h3>釣魚</h3><p>在戶外保持耐心，觀察環境，享受安靜專注的時光。</p></article>
+          <article class="card"><div class="card-number">03 — HISTORY</div><h3>軍事</h3><p>對軍事歷史、裝備文化與相關知識抱持興趣。</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">ABILITIES　/　04</div><h2>專長與能力</h2></div>
+          <div class="section-note">SKILLS & PRACTICAL KNOWLEDGE</div>
+        </div>
+        <div class="skill-list">
+          <div class="skill"><strong>棒球</strong><span>BASEBALL</span></div>
+          <div class="skill"><strong>生活求生技能</strong><span>OUTDOOR BASICS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="quote">「把基本功做好，在每一次練習與探索中累積實力。」</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-row">
+      <span>© 2026 HSU YI-CHAN / PERSONAL PROFILE</span>
+      <span>BUILT WITH PURPOSE · KEEP LEARNING</span>
+    </div>
+  </footer>
+</body>
+</html>
