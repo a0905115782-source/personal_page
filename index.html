@@ -48,6 +48,32 @@
     .identity { display: flex; align-items: center; gap: 22px; margin: 20px 0 18px; }
     .profile-photo { width: 112px; height: 112px; flex: 0 0 112px; object-fit: cover; border: 2px solid var(--accent); border-radius: 50%; box-shadow: 0 0 0 6px rgba(178,160,120,.10); }
     h1 { font-size: clamp(48px, 7vw, 82px); letter-spacing: .08em; line-height: 1.12; margin: 0; }
+
+    .slogan {
+      display: inline-block;
+      margin: 2px 0 0;
+      color: var(--accent-bright);
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: .32em;
+      text-shadow: 0 0 22px rgba(208,189,145,.16);
+      perspective: 400px;
+      animation: flip-2-hor-top-fwd .9s cubic-bezier(.25,.46,.45,.94) both reverse;
+      animation-delay: .25s;
+    }
+    @keyframes flip-2-hor-top-fwd {
+      0% {
+        transform: translateY(0) translateZ(0) rotateX(0);
+        transform-origin: 50% 0%;
+      }
+      100% {
+        transform: translateY(-100%) translateZ(100px) rotateX(-180deg);
+        transform-origin: 50% 100%;
+      }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .slogan { animation: none; }
+    }
     .hero-sub { color: var(--muted); max-width: 520px; font-size: 16px; }
     .hero-line { width: 66px; height: 3px; background: var(--accent); margin: 30px 0; }
     .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -113,6 +139,7 @@
           <h1>許翊展</h1>
           <img class="profile-photo" src="profile.jpeg" alt="許翊展的個人照片">
         </div>
+        <p class="slogan">莫忘初衷</p>
         <p class="hero-sub">保持好奇，持續磨練。喜歡球場上的節奏，也享受戶外探索與動手解決問題的過程。</p>
         <div class="hero-line"></div>
         <div class="hero-meta">
